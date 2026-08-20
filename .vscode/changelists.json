@@ -3,12 +3,8 @@
     {
       "name": "Default",
       "files": [
-        ".claude/agents/builder.md",
-        ".claude/agents/schema-reviewer.md",
-        ".claude/agents/scout.md",
-        ".claude/agents/tester.md",
-        ".claude/CLAUDE.md",
-        ".vscode/changelists.json"
+        ".vscode/changelists.json",
+        ".gitignore"
       ]
     }
   ],
