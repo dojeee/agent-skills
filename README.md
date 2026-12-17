@@ -1,10 +1,55 @@
-# DD Agent Skills
+# agent-skills
+
+本仓库有两块内容：**Claude Code 配置同步**（`.claude/` + 两个脚本，家里电脑用）和 **DD Agent Skills**（原仓库内容，通用测试技能）。
+
+> ⚠️ 这个仓库在 GitHub 上是公开的。配置里含有公司内网信息（hostname、namespace、Nacos 等）。密码类密钥已全部脱敏（见下），但如果你在意，建议把仓库设为 private，或把 `.claude/CLAUDE.md` 和 `.claude/settings.json` 里的 autoMode 环境描述单独处理。
+
+## Claude Code 配置同步
+
+把本机 `~/.claude` 的配置同步到这个仓库，家里电脑拉下来一键安装，两边 Claude Code 行为一致。
+
+### 同步了什么
+
+| 路径 | 内容 |
+|------|------|
+| `.claude/CLAUDE.md` | 全局记忆文件 |
+| `.claude/agents/` | 自定义 agents（builder / code-explorer / code-reviewer / schema-reviewer / tester 等） |
+| `.claude/rules/` | 全局规则（context7.md） |
+| `.claude/settings.json` | 全部 Claude Code 设置（权限、env、hooks、状态栏、autoMode、模型设置、主题） |
+| `.claude/settings.local.json` | 本地权限白名单 |
+| `.claude/plugins/*.json` | 插件注册表（installed / known_marketplaces / up-to-date-pins） |
+| `.claude/.claude.json` | 全局状态配置（脱敏版） |
+
+### 刻意不同步的
+
+| 内容 | 原因 |
+|------|------|
+| `.credentials.json` / 登录态 | 凭证，家里用 `/login` 重新登录即可 |
+| `projects/`（~600M） | 各项目对话历史和状态，路径机器相关 |
+| `history.jsonl`、`file-history/`、`cache/`、`shell-snapshots/`、`telemetry/` 等 | 本地缓存/历史，与行为无关 |
+| `newapi-key.sh` | 含 API key，不进仓库 |
+| plugins 的 `marketplaces/`、`cache/`（~136M） | Claude 启动时会按注册表自动重新拉取 |
+
+### 用法
+
+- **本机（改完配置后刷新仓库）**：`./sync-from-local.sh`
+- **家里电脑（首次安装）**：`./install-to-home.sh`，然后运行 `claude` 执行 `/login`
+
+### 家里装完要注意的机器差异
+
+1. **Claude 登录**：凭证不随仓库走，装完必须 `/login`。
+2. **dcg**（PreToolUse hook 用的本机二进制）：家里没有的话 install 脚本会自动摘掉这个 hook，避免每次 Bash 调用被拦。装好 dcg 后可手动恢复。
+3. **postgres-dev-ai / postgres-test-ai 两个 MCP**：公司内网数据库，家里连不上属正常（密码已脱敏为 `__REDACTED__`，需要时自己填）。
+4. **statusline** 依赖 `jq`，家里先 `brew install jq`（或 dnf/apt）。
+5. **skillopt-sleep**：settings.json 里的 marketplace 路径在本机已不存在（死引用），不影响启动。
+6. **skills 暂不同步**：skills（h-diagnos、d-sync-api 等）暂时不随仓库走，家里按需自己放到 `~/.claude/skills/`。
+7. **CLAUDE_CODE_TMPDIR**：install 脚本会把 `/home/dojee` 重写成家里的 `$HOME`。
+
+## DD Agent Skills
 
 Portable skills for AI coding assistants. All skills use the `dd-` prefix convention.
 
 **Works with**: Codex/OpenAI skills, Claude Code, Cursor, Hermes, and GitHub Copilot. Skill instructions avoid agent-specific tool calls unless an installing agent adds its own wrapper.
-
-## Available Skills
 
 ### `dd-web-full-test`
 
