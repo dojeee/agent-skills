@@ -1,0 +1,69 @@
+{
+  "version": 2,
+  "plugins": {
+    "skillopt-sleep@skillopt-sleep": [
+      {
+        "scope": "user",
+        "installPath": "/home/dojee/.claude/plugins/cache/skillopt-sleep/skillopt-sleep/0.1.0",
+        "version": "0.1.0",
+        "installedAt": "2026-07-23T01:46:46.253Z",
+        "lastUpdated": "2026-07-23T01:46:46.253Z",
+        "gitCommitSha": "61735e3922efc2b90c6d6cab561e62e98452ca90"
+      }
+    ],
+    "exa@claude-plugins-official": [
+      {
+        "scope": "user",
+        "installPath": "/home/dojee/.claude/plugins/cache/claude-plugins-official/exa/3.4.1",
+        "version": "3.4.1",
+        "installedAt": "2026-11-20T07:48:51.598Z",
+        "lastUpdated": "2026-11-20T07:48:51.598Z",
+        "gitCommitSha": "15ffb50519e719dc791cdc750ce5ed1934c0a1ed"
+      }
+    ],
+    "jdtls-lsp@claude-plugins-official": [
+      {
+        "scope": "user",
+        "installPath": "/home/dojee/.claude/plugins/cache/claude-plugins-official/jdtls-lsp/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-11-20T07:59:31.686Z",
+        "lastUpdated": "2026-11-20T07:59:31.686Z",
+        "gitCommitSha": "d7d32797e7e02708d0bb00ffe8b8f2397dc1aea6"
+      }
+    ],
+    "context7@claude-plugins-official": [
+      {
+        "scope": "user",
+        "installPath": "/home/dojee/.claude/plugins/cache/claude-plugins-official/context7/03ee161f621d",
+        "version": "03ee161f621d",
+        "installedAt": "2026-11-20T07:59:32.445Z",
+        "lastUpdated": "2026-12-17T02:12:33.795Z",
+        "gitCommitSha": "03ee161f621d00000000d7ea262811113af5f486",
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./external_plugins/context7"
+        }
+      }
+    ],
+    "code-review@claude-plugins-official": [
+      {
+        "scope": "user",
+        "installPath": "/home/dojee/.claude/plugins/cache/claude-plugins-official/code-review/1.0.1",
+        "version": "1.0.1",
+        "installedAt": "2026-11-20T07:59:33.202Z",
+        "lastUpdated": "2026-11-20T07:59:33.202Z",
+        "gitCommitSha": "d7d32797e7e02708d0bb00ffe8b8f2397dc1aea6"
+      }
+    ],
+    "chrome-devtools-mcp@claude-plugins-official": [
+      {
+        "scope": "user",
+        "installPath": "/home/dojee/.claude/plugins/cache/claude-plugins-official/chrome-devtools-mcp/1.11.0",
+        "version": "1.11.0",
+        "installedAt": "2026-11-20T09:17:31.485Z",
+        "lastUpdated": "2026-11-20T09:17:31.485Z",
+        "gitCommitSha": "a878bcad39584337e055778353246820deafa7c0"
+      }
+    ]
+  }
+}

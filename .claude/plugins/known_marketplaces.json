@@ -1,0 +1,66 @@
+{
+  "karpathy-skills": {
+    "source": {
+      "source": "github",
+      "repo": "forrestchang/andrej-karpathy-skills"
+    },
+    "installLocation": "/home/dojee/.claude/plugins/marketplaces/karpathy-skills",
+    "lastUpdated": "2026-07-14T09:17:08.956Z"
+  },
+  "buildwithclaude": {
+    "source": {
+      "source": "github",
+      "repo": "davepoon/buildwithclaude"
+    },
+    "installLocation": "/home/dojee/.claude/plugins/marketplaces/buildwithclaude",
+    "lastUpdated": "2026-07-14T09:17:28.436Z"
+  },
+  "dotclaude": {
+    "source": {
+      "source": "github",
+      "repo": "poshan0126/dotclaude"
+    },
+    "installLocation": "/home/dojee/.claude/plugins/marketplaces/dotclaude",
+    "lastUpdated": "2026-07-17T02:01:58.497Z"
+  },
+  "claude-code-warp": {
+    "source": {
+      "source": "github",
+      "repo": "warpdotdev/claude-code-warp"
+    },
+    "installLocation": "/home/dojee/.claude/plugins/marketplaces/claude-code-warp",
+    "lastUpdated": "2026-07-17T02:02:07.437Z"
+  },
+  "claude-plugins-official": {
+    "source": {
+      "source": "github",
+      "repo": "anthropics/claude-plugins-official"
+    },
+    "installLocation": "/home/dojee/.claude/plugins/marketplaces/claude-plugins-official",
+    "lastUpdated": "2026-12-17T07:31:19.969Z"
+  },
+  "humanizer": {
+    "source": {
+      "source": "github",
+      "repo": "blader/humanizer"
+    },
+    "installLocation": "/home/dojee/.claude/plugins/marketplaces/humanizer",
+    "lastUpdated": "2026-07-17T02:02:16.352Z"
+  },
+  "supabase-agent-skills": {
+    "source": {
+      "source": "github",
+      "repo": "supabase/agent-skills"
+    },
+    "installLocation": "/home/dojee/.claude/plugins/marketplaces/supabase-agent-skills",
+    "lastUpdated": "2026-07-23T01:46:24.152Z"
+  },
+  "skillopt-sleep": {
+    "source": {
+      "source": "directory",
+      "path": "/home/dojee/Documents/workspace/skills/SkillOpt/plugins/claude-code"
+    },
+    "installLocation": "/home/dojee/Documents/workspace/skills/SkillOpt/plugins/claude-code",
+    "lastUpdated": "2026-07-23T01:46:40.672Z"
+  }
+}

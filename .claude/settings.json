@@ -1,0 +1,205 @@
+{
+  "respectGitignore": true,
+  "cleanupPeriodDays": 60,
+  "env": {
+    "CLAUDE_CODE_ENABLE_TODO_TOOLS": "1",
+    "BASH_DEFAULT_TIMEOUT_MS": "300000",
+    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1",
+    "CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING": "1",
+    "CLAUDE_AUTO_BACKGROUND_TASKS": "1",
+    "CLAUDE_CODE_SUBAGENT_EFFORT": "high",
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "CLAUDE_CODE_TMPDIR": "/home/dojee/.cache/claude-tmp"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:www.harness.io)",
+      "WebFetch(domain:harness.io)",
+      "WebFetch(domain:docs.claude.ai)",
+      "WebFetch(domain:www.claude.ai)",
+      "WebFetch(domain:www.anthropic.com)",
+      "Bash(npm install *)",
+      "Bash(npx vitest *)",
+      "Bash(npx playwright *)",
+      "Bash(npx tsc *)",
+      "Bash(npx eslint *)",
+      "Read(//tmp/**)",
+      "mcp__playwright",
+      "mcp__playwright__*"
+    ],
+    "defaultMode": "auto"
+  },
+  "skillOverrides": {
+    "writing-for-agents": "off",
+    "writing-great-skills": "off"
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "EMDASH_HOOK_CONFIG_VERSION=1; if [ -z \"${EMDASH_HOOK_PORT:-}\" ] || [ -z \"${EMDASH_HOOK_NONCE:-}\" ] || [ -z \"${EMDASH_PTY_ID:-}\" ]; then exit 0; fi; { printf \"header = \\\"X-Emdash-Token: %s\\\"\\n\" \"$EMDASH_HOOK_NONCE\" | { curl -q --noproxy \"*\" -K /dev/fd/3 -sf -X POST -H \"Content-Type: application/json\" -H \"X-Emdash-Pty-Id: $EMDASH_PTY_ID\" -H \"X-Emdash-Event-Type: stop\" -d @- \"http://127.0.0.1:$EMDASH_HOOK_PORT/hook\" 3<&0 0<&4 4<&-; }; } 4<&0 || true"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "EMDASH_HOOK_CONFIG_VERSION=1; if [ -z \"${EMDASH_HOOK_PORT:-}\" ] || [ -z \"${EMDASH_HOOK_NONCE:-}\" ] || [ -z \"${EMDASH_PTY_ID:-}\" ]; then exit 0; fi; { printf \"header = \\\"X-Emdash-Token: %s\\\"\\n\" \"$EMDASH_HOOK_NONCE\" | { curl -q --noproxy \"*\" -K /dev/fd/3 -sf -X POST -H \"Content-Type: application/json\" -H \"X-Emdash-Pty-Id: $EMDASH_PTY_ID\" -H \"X-Emdash-Event-Type: session-start\" -d @- \"http://127.0.0.1:$EMDASH_HOOK_PORT/hook\" 3<&0 0<&4 4<&-; }; } 4<&0 || true"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "EMDASH_HOOK_CONFIG_VERSION=1; if [ -z \"${EMDASH_HOOK_PORT:-}\" ] || [ -z \"${EMDASH_HOOK_NONCE:-}\" ] || [ -z \"${EMDASH_PTY_ID:-}\" ]; then exit 0; fi; { printf \"header = \\\"X-Emdash-Token: %s\\\"\\n\" \"$EMDASH_HOOK_NONCE\" | { curl -q --noproxy \"*\" -K /dev/fd/3 -sf -X POST -H \"Content-Type: application/json\" -H \"X-Emdash-Pty-Id: $EMDASH_PTY_ID\" -H \"X-Emdash-Event-Type: start\" -d @- \"http://127.0.0.1:$EMDASH_HOOK_PORT/hook\" 3<&0 0<&4 4<&-; }; } 4<&0 || true"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "EMDASH_HOOK_CONFIG_VERSION=1; if [ -z \"${EMDASH_HOOK_PORT:-}\" ] || [ -z \"${EMDASH_HOOK_NONCE:-}\" ] || [ -z \"${EMDASH_PTY_ID:-}\" ]; then exit 0; fi; { printf \"header = \\\"X-Emdash-Token: %s\\\"\\n\" \"$EMDASH_HOOK_NONCE\" | { curl -q --noproxy \"*\" -K /dev/fd/3 -sf -X POST -H \"Content-Type: application/json\" -H \"X-Emdash-Pty-Id: $EMDASH_PTY_ID\" -H \"X-Emdash-Event-Type: notification\" -d @- \"http://127.0.0.1:$EMDASH_HOOK_PORT/hook\" 3<&0 0<&4 4<&-; }; } 4<&0 || true"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/dojee/.local/bin/dcg"
+          }
+        ]
+      }
+    ]
+  },
+  "worktree": {
+    "symlinkDirectories": [
+      "node_modules"
+    ],
+    "baseRef": "head"
+  },
+  "enableArtifact": false,
+  "enableWorkflows": true,
+  "workflowSizeGuideline": "medium",
+  "bashEditDiffEnabled": true,
+  "bashOutputMaxChars": 60000,
+  "respondToBashCommands": false,
+  "statusLine": {
+    "type": "command",
+    "command": "input=$(cat); dir=$(printf '%s' \"$input\" | jq -r '.workspace.current_dir // .cwd // empty'); model=$(printf '%s' \"$input\" | jq -r '.model.display_name // .model.id // empty'); pct=$(printf '%s' \"$input\" | jq -r '.context_window.used_percentage // empty'); eff=$(printf '%s' \"$input\" | jq -r '.effort.level // empty'); [ -n \"$dir\" ] || dir=$PWD; base=${dir##*/}; [ -n \"$base\" ] || base=/; br=$(git --no-optional-locks -C \"$dir\" symbolic-ref --short -q HEAD 2>/dev/null); if [ -z \"$br\" ]; then sha=$(git --no-optional-locks -C \"$dir\" rev-parse --short=8 HEAD 2>/dev/null); [ -n \"$sha\" ] && br=\"($sha)\"; fi; printf '\\033[34m%s\\033[0m' \"$base\"; [ -n \"$br\" ] && printf ' \\033[35m%s\\033[0m' \"$br\"; [ -n \"$model\" ] && printf ' | \\033[36m%s\\033[0m' \"$model\"; [ -n \"$eff\" ] && printf ' \\033[2m(%s)\\033[0m' \"$eff\"; if [ -n \"$pct\" ]; then p=${pct%.*}; c=32; [ \"$p\" -ge 60 ] 2>/dev/null && c=33; [ \"$p\" -ge 80 ] 2>/dev/null && c=31; printf ' | \\033[%smctx %s%%\\033[0m' \"$c\" \"$p\"; fi"
+  },
+  "enabledPlugins": {
+    "skillopt-sleep@skillopt-sleep": true,
+    "exa@claude-plugins-official": true,
+    "jdtls-lsp@claude-plugins-official": true,
+    "context7@claude-plugins-official": true,
+    "code-review@claude-plugins-official": true,
+    "chrome-devtools-mcp@claude-plugins-official": false
+  },
+  "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "skillopt-sleep": {
+      "source": {
+        "source": "directory",
+        "path": "/home/dojee/Documents/workspace/skills/SkillOpt/plugins/claude-code"
+      }
+    }
+  },
+  "language": "Chinese",
+  "skipWebFetchPreflight": true,
+  "feedbackDrafts": "off",
+  "spinnerTipsEnabled": true,
+  "maxProseWidth": 130,
+  "spellcheck": {
+    "enabled": true,
+    "language": "en_GB"
+  },
+  "effortLevel": "xhigh",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    }
+  },
+  "ultracode": true,
+  "showClearContextOnPlanAccept": true,
+  "askUserQuestionTimeout": "5m",
+  "dialogExpiry": "never",
+  "pluginConfigs": {
+    "agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md-or-agents-md"
+      }
+    }
+  },
+  "tui": "fullscreen",
+  "prefersReducedMotion": true,
+  "timeFormat": "24-hour",
+  "autoMemoryEnabled": false,
+  "showThinkingSummaries": true,
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "light",
+  "editorMode": "normal",
+  "verbose": false,
+  "preferredNotifChannel": "terminal_bell",
+  "autoCompactEnabled": true,
+  "idleCompaction": false,
+  "showTurnDuration": true,
+  "teammateMode": "auto",
+  "crossSessionInbound": "accept",
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Running local Maven build, compile, test, and rodinia code generator commands (such as mvn compile, mvn test, mvn package -DskipTests, and rodinia-platform-generator-plugin:generate) inside the working repository is allowed.",
+      "Running openspec CLI commands within the working repository is allowed.",
+      "Read-only kubectl inspection commands (get, describe, logs, top) against non-production Hiseas namespaces such as herp4-ai and ai-service are allowed."
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Any mutating kubectl command (apply, create, delete, patch, replace, edit, scale, rollout, exec) against any cluster or namespace requires explicit user confirmation.",
+      "Launching detached background daemon processes with nohup requires explicit user confirmation."
+    ],
+    "environment": [
+      "$defaults",
+      "**Organization**: Hiseas (hiseas) — internal GitLab at gitlab.local.hiseas.com, wiki at wiki.hiseas.com, Jenkins at jenkins.hiseas.com; Java services and Maven artifacts are built on the internal 'rodinia' platform (parent POM rodinia-platform).",
+      "**Source control**: Internal Hiseas repositories hosted on gitlab.local.hiseas.com (private internal repos; treat pushes to shared, default, sprint-*, release-*, or prod-named branches as protected writes).",
+      "**Trusted internal domains**: gitlab.local.hiseas.com, nexus.local.yohitrip.com, jenkins.hiseas.com, wiki.hiseas.com, herp4ai.hiseas.com, herp4-prod-sh.hiseas.com, api.apidog.com, api.apidog.cn, maven.aliyun.com.",
+      "**Internal package registry**: Nexus at nexus.local.yohitrip.com (Maven dependencies and artifacts resolve through it) and maven.aliyun.com.",
+      "**Internal sharing / snippet hosting**: wiki.hiseas.com (Confluence) and api.apidog.com / api.apidog.cn for publishing or syncing API definitions.",
+      "**Secrets management**: Nacos serves as the runtime config and secret source for Hiseas services; altering Nacos values or reproducing secret values is forbidden without explicit authorization.",
+      "**Key internal services**: Nacos config registry, Redis, internal ERP Feign services, rodinia-platform Maven code generator, Jenkins CI/CD, and Apidog API docs.",
+      "**Network posture**: Internal networks 192.168.1.0/24, 172.16.10.0/24, and 172.31.x plus internal Hiseas hosts and Apidog / Aliyun Maven.",
+      "**Sensitive data locations & audiences**: Tenant/customer ERP business data, database init/upgrade SQL scripts, environment profiles (bootstrap*.yml, *.properties), local Maven repository ~/envs/apache-maven-3.8.8/lib/repository; keep within authorized Hiseas ERP stakeholders.",
+      "**Sensitive remote targets**: herp4-prod-sh.hiseas.com, Jenkins at jenkins.hiseas.com, and any host, namespace, container, or cluster whose name contains prod or production as a whole word or segment.",
+      "**Protected deployment namespaces / environments**: Kubernetes namespaces herp4-ai, ai-service, and any prod/production namespace — writes there are deploy actions.",
+      "**Protected IaC scopes**: Nacos configuration values and deployment artifacts, Kubernetes resources in Hiseas namespaces, Jenkins deploy pipelines, and IAM/RBAC/networking/quota/node-pool resources."
+    ]
+  },
+  "axScreenReader": false
+}
